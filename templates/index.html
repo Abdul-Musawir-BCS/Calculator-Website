@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calc Studio — Basic, GPA &amp; Scientific Calculators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="top-banner" id="topBanner">
+    <span class="top-banner-text">
+      <strong>Calc Studio</strong> — Basic, GPA and Scientific calculators, now running on a real backend.
+    </span>
+    <button class="top-banner-close" id="bannerCloseBtn" aria-label="Dismiss banner" title="Dismiss">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="window-frame">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <span class="eyebrow">Workspace</span>
+        <div class="brand">
+          <span class="brand-mark">∑</span>
+          <span class="brand-name">Calc Studio</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-target="home">
+          <span class="nav-dot"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 4l8 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.5a1 1 0 0 0 1 1h4v-6h2v6h4a1 1 0 0 0 1-1V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-target="basic">
+          <span class="nav-dot"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M8 7.5h8M8 12h2M11.5 12h2M15 12h2M8 15.5h2M11.5 15.5h2M15 15.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Basic Calculator</span>
+        </button>
+        <button class="nav-item" data-target="gpa">
+          <span class="nav-dot"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 10.6v4.7c0 1.2 2.2 2.7 5 2.7s5-1.5 5-2.7v-4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>GPA Calculator</span>
+        </button>
+        <button class="nav-item" data-target="scientific">
+          <span class="nav-dot"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10.5 3v5.4L5.8 17a2 2 0 0 0 1.8 2.9h8.8a2 2 0 0 0 1.8-2.9l-4.7-8.6V3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 14.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Scientific Calculator</span>
+        </button>
+      </nav>
+
+      <button class="cta-pill" id="newCalcBtn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        New Calculation
+      </button>
+
+      <div class="sidebar-list">
+        <span class="sidebar-list-title">Quick access</span>
+        <button class="sidebar-list-item" data-target="basic">
+          <span class="chip chip-blue"></span> Basic
+        </button>
+        <button class="sidebar-list-item" data-target="gpa">
+          <span class="chip chip-purple"></span> GPA
+        </button>
+        <button class="sidebar-list-item" data-target="scientific">
+          <span class="chip chip-teal"></span> Scientific
+        </button>
+      </div>
+
+      <div class="session-widget">
+        <div class="session-icon">⏱</div>
+        <div class="session-copy">
+          <span class="session-title">This session</span>
+          <span class="session-sub" id="sessionCount">0 calculations</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN PANEL -->
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-btn back-btn" id="backBtn" title="Back to Home">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Calc Studio</h1>
+          <p id="pageSubtitle">every calculator you need, in one clean space</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeToggle" title="Toggle theme">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+          <button class="icon-btn" id="infoBtn" title="About Calc Studio">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5M12 8v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <button class="run-btn" id="runBtn" title="Run equals on Basic Calculator">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="content">
+
+        <!-- HOME -->
+        <div class="page active" id="page-home">
+          <div class="hero">
+            <span class="hero-eyebrow">Three tools · one workspace</span>
+            <h2 class="hero-title">Calculate anything,<br>beautifully.</h2>
+            <p class="hero-sub">A calm, focused space for everyday arithmetic, semester GPA tracking, and deeper scientific work — all in one place, no clutter.</p>
+          </div>
+
+          <div class="card-grid">
+            <button class="feature-card grad-blue" data-target="basic">
+              <div class="feature-card-top">
+                <span class="feature-icon">＋</span>
+                <span class="feature-index">01</span>
+              </div>
+              <h3>Basic Calculator</h3>
+              <p>Quick everyday arithmetic</p>
+              <ul class="feature-meta">
+                <li>Addition &amp; Subtraction</li>
+                <li>Multiplication &amp; Division</li>
+                <li>Clear, Delete, Equals</li>
+              </ul>
+            </button>
+
+            <button class="feature-card grad-purple" data-target="gpa">
+              <div class="feature-card-top">
+                <span class="feature-icon">🎓</span>
+                <span class="feature-index">02</span>
+              </div>
+              <h3>GPA Calculator</h3>
+              <p>Track your semester grades</p>
+              <ul class="feature-meta">
+                <li>Unlimited course rows</li>
+                <li>Credit hours &amp; letter grades</li>
+                <li>One-click GPA summary</li>
+              </ul>
+            </button>
+
+            <button class="feature-card grad-teal" data-target="scientific">
+              <div class="feature-card-top">
+                <span class="feature-icon">∞</span>
+                <span class="feature-index">03</span>
+              </div>
+              <h3>Scientific Calculator</h3>
+              <p>For deeper, trickier math</p>
+              <ul class="feature-meta">
+                <li>sin · cos · tan · log · ln</li>
+                <li>Powers, roots &amp; factorials</li>
+                <li>π, e &amp; parentheses</li>
+              </ul>
+            </button>
+          </div>
+
+          <div class="mini-section">
+            <span class="mini-title">Shortcuts</span>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <span class="mini-glyph">%</span>
+                <span class="mini-label">Percentage</span>
+              </div>
+              <div class="mini-card">
+                <span class="mini-glyph">√</span>
+                <span class="mini-label">Square Root</span>
+              </div>
+              <div class="mini-card">
+                <span class="mini-glyph">x²</span>
+                <span class="mini-label">Power</span>
+              </div>
+              <div class="mini-card">
+                <span class="mini-glyph">π</span>
+                <span class="mini-label">Constants</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BASIC CALCULATOR -->
+        <div class="page" id="page-basic">
+          <div class="calc-shell">
+            <div class="calc-display">
+              <div class="calc-expression" id="basicExpression">&nbsp;</div>
+              <div class="calc-result" id="basicResult">0</div>
+            </div>
+            <div class="calc-grid basic-grid" id="basicGrid">
+              <button class="calc-btn fn" data-action="clear">C</button>
+              <button class="calc-btn fn" data-action="delete">DEL</button>
+              <button class="calc-btn fn" data-value="%">%</button>
+              <button class="calc-btn op" data-value="/">÷</button>
+
+              <button class="calc-btn num" data-value="7">7</button>
+              <button class="calc-btn num" data-value="8">8</button>
+              <button class="calc-btn num" data-value="9">9</button>
+              <button class="calc-btn op" data-value="*">×</button>
+
+              <button class="calc-btn num" data-value="4">4</button>
+              <button class="calc-btn num" data-value="5">5</button>
+              <button class="calc-btn num" data-value="6">6</button>
+              <button class="calc-btn op" data-value="-">−</button>
+
+              <button class="calc-btn num" data-value="1">1</button>
+              <button class="calc-btn num" data-value="2">2</button>
+              <button class="calc-btn num" data-value="3">3</button>
+              <button class="calc-btn op" data-value="+">+</button>
+
+              <button class="calc-btn num" data-value="0" style="grid-column: span 2;">0</button>
+              <button class="calc-btn num" data-value=".">.</button>
+              <button class="calc-btn equals" data-action="equals">=</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GPA CALCULATOR -->
+        <div class="page" id="page-gpa">
+          <div class="gpa-shell">
+            <div class="gpa-table">
+              <div class="gpa-row gpa-row-head">
+                <span>Course Name</span>
+                <span>Credit Hours</span>
+                <span>Grade</span>
+                <span></span>
+              </div>
+              <div class="gpa-rows" id="gpaRows">
+                <!-- course rows injected here, one exists by default -->
+              </div>
+            </div>
+
+            <div class="gpa-actions">
+              <button class="ghost-btn" id="addCourseBtn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                Add Course
+              </button>
+              <button class="ghost-btn danger" id="removeCourseBtn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                Remove Course
+              </button>
+              <button class="solid-btn" id="calcGpaBtn">Calculate GPA</button>
+            </div>
+
+            <div class="gpa-result-card">
+              <span class="gpa-result-label">Your GPA</span>
+              <span class="gpa-result-value" id="gpaResultValue">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCIENTIFIC CALCULATOR -->
+        <div class="page" id="page-scientific">
+          <div class="calc-shell">
+            <div class="calc-display">
+              <div class="calc-expression" id="sciExpression">&nbsp;</div>
+              <div class="calc-result" id="sciResult">0</div>
+            </div>
+            <div class="calc-grid sci-grid" id="sciGrid">
+              <button class="calc-btn fn" data-value="sin(">sin</button>
+              <button class="calc-btn fn" data-value="cos(">cos</button>
+              <button class="calc-btn fn" data-value="tan(">tan</button>
+              <button class="calc-btn fn" data-action="clear">C</button>
+              <button class="calc-btn fn" data-action="delete">DEL</button>
+
+              <button class="calc-btn fn" data-value="log(">log</button>
+              <button class="calc-btn fn" data-value="ln(">ln</button>
+              <button class="calc-btn fn" data-value="sqrt(">√</button>
+              <button class="calc-btn fn" data-value="^">^</button>
+              <button class="calc-btn fn" data-value="!">!</button>
+
+              <button class="calc-btn fn" data-value="(">(</button>
+              <button class="calc-btn fn" data-value=")">)</button>
+              <button class="calc-btn fn" data-value="pi">π</button>
+              <button class="calc-btn fn" data-value="e">e</button>
+              <button class="calc-btn op" data-value="/">÷</button>
+
+              <button class="calc-btn num" data-value="7">7</button>
+              <button class="calc-btn num" data-value="8">8</button>
+              <button class="calc-btn num" data-value="9">9</button>
+              <button class="calc-btn op" data-value="*">×</button>
+              <button class="calc-btn op" data-value="-">−</button>
+
+              <button class="calc-btn num" data-value="4">4</button>
+              <button class="calc-btn num" data-value="5">5</button>
+              <button class="calc-btn num" data-value="6">6</button>
+              <button class="calc-btn num" data-value="0">0</button>
+              <button class="calc-btn op" data-value="+">+</button>
+
+              <button class="calc-btn num" data-value="1" style="grid-column: span 2;">1</button>
+              <button class="calc-btn num" data-value="2">2</button>
+              <button class="calc-btn num" data-value="3">3</button>
+              <button class="calc-btn equals" data-action="equals">=</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- BOTTOM CONTROL BAR -->
+      <footer class="bottombar">
+        <div class="bb-left">
+          <div class="bb-avatar">CS</div>
+          <div class="bb-copy">
+            <span class="bb-title">Guest session</span>
+            <span class="bb-sub" id="bbSub">Home</span>
+          </div>
+        </div>
+
+        <div class="bb-center">
+          <button class="bb-icon" id="clearHistoryBtn" title="Clear all fields">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-9 0 1 12.5A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5L19 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="bb-icon bb-icon-play" id="soundToggleBtn" title="Toggle key sound">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" id="soundIcon"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>
+          </button>
+          <button class="bb-icon" id="copyResultBtn" title="Copy current result">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V6a2 2 0 0 1 2-2h9" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+
+        <div class="bb-right">
+          <span class="bb-vol-label">Key volume</span>
+          <input type="range" min="0" max="1" step="0.05" value="0.35" class="bb-slider" id="volumeSlider">
+        </div>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
